@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROI Calculator — HireForm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #334E68;
+      background: #fff;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #e1e8ed;
+      padding: 16px 40px;
+    }
+    .navbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .navbar img {
+      display: block;
+      max-height: 44px;
+      width: auto;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: #fff;
+      text-align: center;
+      padding: 60px 40px 40px;
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0D233A;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #334E68;
+    }
+
+    /* ── Calculator card ── */
+    .calc-wrap {
+      max-width: 720px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+    .calc-card {
+      background: #fff;
+      border: 1px solid #e1e8ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      padding: 40px;
+    }
+
+    /* ── Sliders ── */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: #334E68;
+    }
+    .slider-row label span {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0D233A;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #e1e8ed;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #007A78;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: background 0.15s;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: #007A78;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 3px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e1e8ed;
+      margin: 32px 0;
+    }
+
+    /* ── Stat cards ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: #F0F4F8;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat-card .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #627D98;
+      margin-bottom: 6px;
+    }
+    .stat-card .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0D233A;
+      line-height: 1.2;
+    }
+    .stat-card .stat-value.teal {
+      color: #007A78;
+    }
+
+    /* ── Payback bar ── */
+    .payback-section {
+      margin-bottom: 28px;
+    }
+    .payback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .payback-header .payback-label {
+      font-size: 0.95rem;
+      color: #334E68;
+    }
+    .payback-header .payback-value {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0D233A;
+    }
+    .payback-track {
+      height: 8px;
+      background: #e1e8ed;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .payback-fill {
+      height: 100%;
+      background: #007A78;
+      border-radius: 4px;
+      transition: width 0.25s ease;
+    }
+
+    /* ── CTA button ── */
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: #007A78;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 16px;
+    }
+    .cta-btn:hover {
+      background: #00A3A0;
+    }
+
+    .footnote {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-top: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #fff;
+      border-top: 1px solid #e1e8ed;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    footer img {
+      max-height: 32px;
+      width: auto;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    footer p {
+      font-size: 13px;
+      color: #627D98;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .navbar { padding: 16px 20px; }
+      .hero { padding: 40px 20px 28px; }
+      .hero h1 { font-size: 1.65rem; }
+      .calc-card { padding: 24px 20px; }
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 375px) {
+      .hero h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/"><img src="HireForm%20Assets/HF%20Horizontal%20Logo%20Light.png" alt="HireForm" /></a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>How much is manual resume formatting costing your firm?</h1>
+      <p>Adjust the sliders to match your firm and see your real cost — and how fast HireForm pays for itself.</p>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <div class="calc-wrap">
+    <div class="calc-card">
+
+      <div class="slider-group">
+
+        <div class="slider-row">
+          <label for="s-recruiters">
+            Number of recruiters
+            <span id="v-recruiters">5</span>
+          </label>
+          <input type="range" id="s-recruiters" min="1" max="30" step="1" value="5" />
+        </div>
+
+        <div class="slider-row">
+          <label for="s-resumes">
+            Resumes formatted per day
+            <span id="v-resumes">35</span>
+          </label>
+          <input type="range" id="s-resumes" min="1" max="75" step="1" value="35" />
+        </div>
+
+        <div class="slider-row">
+          <label for="s-minutes">
+            Minutes per resume (manual)
+            <span id="v-minutes">25 min</span>
+          </label>
+          <input type="range" id="s-minutes" min="5" max="60" step="5" value="25" />
+        </div>
+
+        <div class="slider-row">
+          <label for="s-revenue">
+            Annual firm revenue
+            <span id="v-revenue">$2.0M</span>
+          </label>
+          <input type="range" id="s-revenue" min="250" max="50000" step="250" value="2000" />
+        </div>
+
+      </div>
+
+      <hr class="divider" />
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Hours lost per year</div>
+          <div class="stat-value" id="r-hours">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Revenue per hour</div>
+          <div class="stat-value" id="r-rph">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Opportunity cost per year</div>
+          <div class="stat-value teal" id="r-cost">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">HireForm annual cost</div>
+          <div class="stat-value" id="r-hf-cost">$3,337</div>
+        </div>
+      </div>
+
+      <div class="payback-section">
+        <div class="payback-header">
+          <span class="payback-label">Payback period</span>
+          <span class="payback-value" id="r-payback">—</span>
+        </div>
+        <div class="payback-track">
+          <div class="payback-fill" id="payback-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <p class="footnote">Opportunity cost reflects foregone billable time, not guaranteed recovered revenue. HireForm cost shown at Growth tier ($249/mo + $349 onboarding).</p>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <img src="HireForm%20Assets/HF%20Horizontal%20Logo%20Light.png" alt="HireForm" />
+    <p>© 2026 Center Seat Solutions LLC dba HireForm</p>
+  </footer>
+
+  <script>
+    const HIREFORM_ANNUAL = 249 * 12 + 349; // 3337
+
+    const sRecruiters = document.getElementById('s-recruiters');
+    const sResumes    = document.getElementById('s-resumes');
+    const sMinutes    = document.getElementById('s-minutes');
+    const sRevenue    = document.getElementById('s-revenue');
+
+    const vRecruiters = document.getElementById('v-recruiters');
+    const vResumes    = document.getElementById('v-resumes');
+    const vMinutes    = document.getElementById('v-minutes');
+    const vRevenue    = document.getElementById('v-revenue');
+
+    const rHours    = document.getElementById('r-hours');
+    const rRph      = document.getElementById('r-rph');
+    const rCost     = document.getElementById('r-cost');
+    const rPayback  = document.getElementById('r-payback');
+    const payFill   = document.getElementById('payback-fill');
+
+    function formatRevenue(thousandsK) {
+      if (thousandsK < 1000) return '$' + thousandsK + 'K';
+      const m = thousandsK / 1000;
+      // Show one decimal if not whole, e.g. $1.5M; whole numbers as $2M
+      return '$' + (m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)) + 'M';
+    }
+
+    function calculate() {
+      const recruiters  = parseInt(sRecruiters.value, 10);
+      const resumes     = parseInt(sResumes.value, 10);
+      const minutes     = parseInt(sMinutes.value, 10);
+      const revenueK    = parseInt(sRevenue.value, 10);
+
+      // Update display labels
+      vRecruiters.textContent = recruiters;
+      vResumes.textContent    = resumes;
+      vMinutes.textContent    = minutes + ' min';
+      vRevenue.textContent    = formatRevenue(revenueK);
+
+      // Calculations
+      const hoursPerYear   = Math.round(resumes * (minutes / 60) * 260);
+      const revenuePerHour = Math.round((revenueK * 1000) / (recruiters * 2000));
+      const opportunityCost = Math.round(hoursPerYear * revenuePerHour);
+      const paybackDays    = opportunityCost > 0
+        ? Math.round(HIREFORM_ANNUAL / opportunityCost * 365)
+        : null;
+
+      // Display results
+      rHours.textContent = hoursPerYear.toLocaleString() + ' hrs';
+      rRph.textContent   = '$' + revenuePerHour.toLocaleString() + '/hr';
+      rCost.textContent  = '$' + opportunityCost.toLocaleString();
+
+      if (paybackDays === null || opportunityCost === 0) {
+        rPayback.textContent = '—';
+        payFill.style.width  = '0%';
+      } else if (paybackDays < 30) {
+        rPayback.textContent = paybackDays + ' days';
+        const pct = Math.min(HIREFORM_ANNUAL / opportunityCost * 100, 100);
+        payFill.style.width  = Math.round(pct) + '%';
+      } else {
+        const months = Math.round(paybackDays / 30.44);
+        rPayback.textContent = months + (months === 1 ? ' month' : ' months');
+        const pct = Math.min(HIREFORM_ANNUAL / opportunityCost * 100, 100);
+        payFill.style.width  = Math.round(pct) + '%';
+      }
+    }
+
+    [sRecruiters, sResumes, sMinutes, sRevenue].forEach(s => s.addEventListener('input', calculate));
+    calculate();
+  </script>
+
+</body>
+</html>
