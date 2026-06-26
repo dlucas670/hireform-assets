@@ -162,36 +162,18 @@
       color: #007A78;
     }
 
-    /* ── Payback bar ── */
-    .payback-section {
-      margin-bottom: 28px;
-    }
-    .payback-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-    }
-    .payback-header .payback-label {
-      font-size: 0.95rem;
-      color: #334E68;
-    }
-    .payback-header .payback-value {
-      font-weight: 700;
-      font-size: 1rem;
+    /* ── Payback headline ── */
+    .payback-headline {
+      font-size: 1.5rem;
+      font-weight: 600;
       color: #0D233A;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 28px;
+      text-align: center;
     }
-    .payback-track {
-      height: 8px;
-      background: #e1e8ed;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .payback-fill {
-      height: 100%;
-      background: #007A78;
-      border-radius: 4px;
-      transition: width 0.25s ease;
+    .payback-headline .hl {
+      color: #007A78;
     }
 
     /* ── CTA button ── */
@@ -298,7 +280,7 @@
             Minutes per resume (manual)
             <span id="v-minutes">25 min</span>
           </label>
-          <input type="range" id="s-minutes" min="5" max="60" step="5" value="25" />
+          <input type="range" id="s-minutes" min="5" max="60" step="5" value="20" />
         </div>
 
         <div class="slider-row">
@@ -306,7 +288,7 @@
             Annual firm revenue
             <span id="v-revenue">$2.0M</span>
           </label>
-          <input type="range" id="s-revenue" min="250" max="50000" step="250" value="2000" />
+          <input type="range" id="s-revenue" min="250" max="50000" step="250" value="5000" />
         </div>
 
       </div>
@@ -332,14 +314,8 @@
         </div>
       </div>
 
-      <div class="payback-section">
-        <div class="payback-header">
-          <span class="payback-label">Payback period</span>
-          <span class="payback-value" id="r-payback">—</span>
-        </div>
-        <div class="payback-track">
-          <div class="payback-fill" id="payback-fill" style="width:0%"></div>
-        </div>
+      <div class="payback-headline">
+        A year of <span class="hl">HireForm</span> is paid for in <span class="hl" id="r-payback">14 days</span> of use.
       </div>
 
       <p class="footnote">Opportunity cost reflects foregone billable time, not guaranteed recovered revenue. HireForm cost shown at Growth tier ($249/mo + $349 onboarding).</p>
@@ -370,7 +346,6 @@
     const rRph      = document.getElementById('r-rph');
     const rCost     = document.getElementById('r-cost');
     const rPayback  = document.getElementById('r-payback');
-    const payFill   = document.getElementById('payback-fill');
 
     function formatRevenue(thousandsK) {
       if (thousandsK < 1000) return '$' + thousandsK + 'K';
@@ -406,16 +381,11 @@
 
       if (paybackDays === null || opportunityCost === 0) {
         rPayback.textContent = '—';
-        payFill.style.width  = '0%';
       } else if (paybackDays < 30) {
-        rPayback.textContent = paybackDays + ' days';
-        const pct = Math.min(HIREFORM_ANNUAL / opportunityCost * 100, 100);
-        payFill.style.width  = Math.round(pct) + '%';
+        rPayback.textContent = paybackDays + (paybackDays === 1 ? ' day' : ' days');
       } else {
         const months = Math.round(paybackDays / 30.44);
         rPayback.textContent = months + (months === 1 ? ' month' : ' months');
-        const pct = Math.min(HIREFORM_ANNUAL / opportunityCost * 100, 100);
-        payFill.style.width  = Math.round(pct) + '%';
       }
     }
 
